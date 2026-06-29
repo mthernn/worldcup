@@ -3,120 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Cup Probability Model</title>
+  <title>World Cup Knockout Probability Model</title>
+  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
   <header class="hero">
-    <div class="hero__content">
-      <p class="eyebrow">A formal ranking-based probability model</p>
-      <h1>World Cup Match Outcome Calculator</h1>
-      <p class="hero__text">
-        This site formalizes a three-outcome football match model using FIFA World Ranking scores. It estimates win, draw, and loss probabilities for matches that allow draws, and converts the same model into complete-match advancement probabilities for knockout fixtures.
-      </p>
-    </div>
+    <nav class="nav">
+      <div class="brand">World Cup Knockout Model</div>
+      <div class="nav-links">
+        <a href="#calculator">Calculator</a>
+        <a href="#bracket">Bracket</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#rankings">Rankings</a>
+      </div>
+    </nav>
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">Updated knockout-only edition</p>
+        <h1>FIFA ranking points transformed into complete-match knockout probabilities.</h1>
+        <p class="hero-copy">This model uses the 32 remaining nations' updated FIFA World Ranking point totals as strength inputs, then produces two-outcome probabilities for knockout matches where a draw is impossible after extra time and penalties.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#calculator">Run a matchup</a>
+          <a class="button ghost" href="#methodology">Read the model</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <span class="card-label">Current field range</span>
+        <div class="range-row"><strong>R<sub>max</sub></strong><span>Argentina, 1907.40</span></div>
+        <div class="range-row"><strong>R<sub>min</sub></strong><span>Ghana, 1387.00</span></div>
+        <div class="range-row"><strong>K</strong><span>520.40 points</span></div>
+        <div class="formula-chip">P(A wins) = 1/2 + (R<sub>A</sub> − R<sub>B</sub>) / 1040.80</div>
+      </aside>
+    </section>
   </header>
 
   <main>
-    <section class="paper-card" aria-labelledby="formal-model-title">
-      <div class="section-heading">
-        <p class="eyebrow">Mathematical statement</p>
-        <h2 id="formal-model-title">Formal Definition of the Model</h2>
-      </div>
-
-      <article class="paper-text">
-        <p>
-          Let <span class="math">R_A</span> and <span class="math">R_B</span> denote the FIFA World Ranking scores of Team A and Team B, respectively. Let <span class="math">R_{max}</span> denote the maximum ranking score in the tournament field and <span class="math">R_{min}</span> denote the minimum ranking score in the tournament field. For this dataset, <span class="math">R_{max}=1877.27</span>, <span class="math">R_{min}=1275.58</span>, and <span class="math">K=R_{max}-R_{min}=601.69</span>.
-        </p>
-        <p>
-          The absolute ranking distance between the two teams is <span class="math">D=|R_A-R_B|</span>. The maximum draw probability is defined as <span class="math">T_{max}=0.68268949213709</span>, corresponding to the probability mass within one standard deviation of a standard normal distribution. The draw probability is therefore modeled as a linear decay from <span class="math">T_{max}</span> at equality to zero at the maximum tournament ranking distance:
-        </p>
-        <div class="formula">P(Draw)=T_{max}\left(1-\frac{|R_A-R_B|}{R_{max}-R_{min}}\right)</div>
-        <div class="formula formula--small">P(Draw)=0.68268949213709\left(1-\frac{|R_A-R_B|}{601.69}\right)</div>
-
-        <p>
-          Team A's relative strength share and Team B's relative strength share are defined symmetrically:
-        </p>
-        <div class="formula">S_A=\frac{1}{2}+\frac{R_A-R_B}{2(R_{max}-R_{min})}</div>
-        <div class="formula">S_B=\frac{1}{2}+\frac{R_B-R_A}{2(R_{max}-R_{min})}</div>
-        <div class="formula formula--small">S_A=\frac{1}{2}+\frac{R_A-R_B}{1203.38},\quad S_B=\frac{1}{2}+\frac{R_B-R_A}{1203.38}</div>
-
-        <p>
-          For a match in which draws are permitted, the non-draw probability is distributed by the two strength shares:
-        </p>
-        <div class="formula">P(A\ Wins)=\left[1-P(Draw)\right]S_A</div>
-        <div class="formula">P(A\ Loses)=\left[1-P(Draw)\right]S_B</div>
-        <div class="formula formula--small">P(A\ Wins)+P(Draw)+P(A\ Loses)=1</div>
-
-        <p>
-          For a complete knockout match, the draw probability is redistributed between the two teams according to the same strength shares. Therefore, a complete match has no draw outcome, and Team A's advancement probability simplifies to its strength share:
-        </p>
-        <div class="formula">P(A\ Wins\ Complete\ Match)=S_A</div>
-        <div class="formula">P(A\ Loses\ Complete\ Match)=S_B</div>
-        <div class="formula formula--small">P(Complete\ Match\ Draw)=0</div>
-      </article>
-    </section>
-
-    <section class="calculator" aria-labelledby="calculator-title">
+    <section id="calculator" class="panel calculator-panel">
       <div class="section-heading">
         <p class="eyebrow">Interactive calculator</p>
-        <h2 id="calculator-title">Select Two Teams</h2>
+        <h2>Choose any knockout matchup</h2>
+        <p>Select two remaining teams. The graph and formal probability outputs update instantly.</p>
       </div>
 
-      <div class="controls-grid">
-        <label class="field">
-          <span>Team A</span>
+      <div class="calculator-grid">
+        <div class="controls-card">
+          <label for="teamA">Team A</label>
           <select id="teamA"></select>
-        </label>
-        <label class="field">
-          <span>Team B</span>
+          <label for="teamB">Team B</label>
           <select id="teamB"></select>
-        </label>
-        <fieldset class="field fieldset">
-          <legend>Match type</legend>
-          <label><input type="radio" name="matchType" value="drawAllowed" checked /> Draws allowed</label>
-          <label><input type="radio" name="matchType" value="knockout" /> Knockout or complete match</label>
-        </fieldset>
-      </div>
-
-      <div class="result-grid">
-        <article class="metric-card win-card">
-          <p id="winLabel">Team A Wins</p>
-          <strong id="winProbability">--</strong>
-        </article>
-        <article class="metric-card draw-card">
-          <p>Draw</p>
-          <strong id="drawProbability">--</strong>
-        </article>
-        <article class="metric-card loss-card">
-          <p id="lossLabel">Team A Loses</p>
-          <strong id="lossProbability">--</strong>
-        </article>
-      </div>
-
-      <div class="match-summary" id="matchSummary"></div>
-
-      <div class="chart-shell">
-        <div class="chart-header">
-          <div>
-            <p class="eyebrow">Probability distribution</p>
-            <h3>Outcome Curve</h3>
-          </div>
-          <p id="chartCaption">The curve displays the calculated probabilities for the selected match.</p>
+          <button id="swapTeams" class="button secondary" type="button">Swap teams</button>
+          <div class="note">Knockout mode is fixed: complete matches must produce one winner.</div>
         </div>
-        <canvas id="probabilityChart" aria-label="Probability distribution graph" role="img"></canvas>
+
+        <div class="result-card">
+          <div class="match-title" id="matchTitle">Loading matchup...</div>
+          <div class="probability-bars">
+            <div class="team-prob">
+              <div class="team-name" id="teamAName"></div>
+              <div class="bar-track"><div class="bar-fill" id="barA"></div></div>
+              <div class="prob-number" id="probA"></div>
+            </div>
+            <div class="team-prob">
+              <div class="team-name" id="teamBName"></div>
+              <div class="bar-track"><div class="bar-fill alt" id="barB"></div></div>
+              <div class="prob-number" id="probB"></div>
+            </div>
+          </div>
+          <div class="winner-badge" id="winnerBadge"></div>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="matchChart" aria-label="Win probability chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="bracket" class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Most likely knockout path</p>
+        <h2>Round of 32 probabilities from the updated ranking points</h2>
+        <p>These pairings can be edited in <code>script.js</code>. The table is generated from the same model used in the calculator.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="bracketTable">
+          <thead>
+            <tr>
+              <th>Match</th>
+              <th>Team A</th>
+              <th>Team A wins</th>
+              <th>Team B</th>
+              <th>Team B wins</th>
+              <th>Model favorite</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="methodology" class="paper-section">
+      <div class="paper">
+        <p class="eyebrow">Formal methodology</p>
+        <h2>A two-outcome knockout probability transformation of FIFA ranking points</h2>
+        <p class="abstract"><strong>Abstract.</strong> The model begins with FIFA/Coca-Cola World Ranking point totals, which are themselves produced by a modified Elo-style SUM algorithm. The project then treats those point totals as pre-match national strength parameters and maps any two-team knockout fixture into a complete-match probability distribution over exactly two outcomes: Team A advances or Team B advances.</p>
+
+        <h3>1. FIFA ranking-point foundation</h3>
+        <p>FIFA's ranking update system is based on the SUM algorithm, an Elo-style method that adds or subtracts points after individual matches according to the formula</p>
+        <div class="math-block">P = P_{before} + I(W - W_e)</div>
+        <p>where <em>P<sub>before</sub></em> is a team's pre-match point total, <em>I</em> is the match-importance weight, <em>W</em> is the actual result, and <em>W<sub>e</sub></em> is the expected result. FIFA defines the expected result as</p>
+        <div class="math-block">W_e = \frac{1}{10^{-dr/600}+1}, \quad dr = P_{before,A}-P_{before,B}</div>
+        <p>For World Cup knockout contexts, FIFA also distinguishes penalty shoot-outs and protects teams from negative point changes in knockout rounds when the update term would be negative. This website does not recalculate post-match FIFA rankings; instead, it uses the updated FIFA ranking points as the empirical input layer for forecasting knockout probabilities.</p>
+
+        <h3>2. Knockout-field normalization</h3>
+        <p>Let the remaining set of teams be denoted by</p>
+        <div class="math-block">\mathcal{T}=\{T_1,T_2,\ldots,T_{32}\}</div>
+        <p>and let each team <em>T</em> have an updated FIFA ranking-point value <em>R<sub>T</sub></em>. Define the field maximum, field minimum, and field range as</p>
+        <div class="math-block">R_{max}=\max_{T\in\mathcal{T}} R_T, \quad R_{min}=\min_{T\in\mathcal{T}} R_T, \quad K=R_{max}-R_{min}</div>
+        <p>For the current 32-team knockout field:</p>
+        <div class="math-block">R_{max}=1907.40, \quad R_{min}=1387.00, \quad K=520.40</div>
+
+        <h3>3. Complete-match knockout probability</h3>
+        <p>For a match between Team A and Team B, define the ranking-point difference as</p>
+        <div class="math-block">\Delta R = R_A - R_B</div>
+        <p>The complete-match win probability for Team A is then</p>
+        <div class="math-block">P(A\text{ wins}) = \frac{1}{2}+\frac{R_A-R_B}{2(R_{max}-R_{min})}</div>
+        <p>and Team B's complete-match win probability is</p>
+        <div class="math-block">P(B\text{ wins}) = \frac{1}{2}+\frac{R_B-R_A}{2(R_{max}-R_{min})}</div>
+        <p>Because knockout matches proceed through extra time and penalty kicks if needed, the complete-match draw probability is fixed at</p>
+        <div class="math-block">P(\text{draw})=0</div>
+        <p>With the current 32-team range inserted, the operational form used by the calculator is</p>
+        <div class="math-block">P(A\text{ wins}) = \frac{1}{2}+\frac{R_A-R_B}{1040.80}</div>
+        <div class="math-block">P(B\text{ wins}) = \frac{1}{2}+\frac{R_B-R_A}{1040.80}</div>
+
+        <h3>4. Interpretation</h3>
+        <p>The model is deterministic once the two FIFA point totals are selected. It assigns exactly 50% to each team when their ranking points are equal, gives the maximum-field team 100% against the minimum-field team, and gives the minimum-field team 0% against the maximum-field team. The resulting values are best interpreted as model-based advancement odds derived from normalized FIFA ranking-point distance, not as betting odds or official FIFA forecasts.</p>
+      </div>
+    </section>
+
+    <section id="rankings" class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Updated inputs</p>
+        <h2>Remaining 32 teams</h2>
+        <p>The table below is the full data source used by the calculator and bracket table.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="rankingsTable">
+          <thead>
+            <tr><th>Rank</th><th>Team</th><th>FIFA points</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Model built from FIFA World Ranking scores supplied in the tournament dataset. This is a deterministic mathematical model, not an official betting, FIFA, or forecasting product.</p>
+    <p>Static GitHub-ready site. Model values update from <code>script.js</code>.</p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

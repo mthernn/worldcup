@@ -1,31 +1,45 @@
-# World Cup Probability Model
+# World Cup Knockout Probability Model
 
-A static GitHub-ready website that formalizes a FIFA World Ranking-based probability model for football matches.
+A static GitHub-ready website for modeling 2026 FIFA World Cup knockout-round matchups from updated FIFA World Ranking point totals.
 
-## Contents
+## Files
 
-- `index.html` — main website structure and mathematical exposition
-- `styles.css` — visual design
-- `script.js` — probability model, team data, dropdowns, and dynamic graph
+- `index.html` — page structure and formal methodology
+- `styles.css` — responsive visual design
+- `script.js` — team data, formulas, calculator, charts, and generated tables
 
-## How to run locally
+## Methodology
 
-Open `index.html` in your browser. No build step is required.
+The model uses updated FIFA ranking points for the remaining 32 teams. For a knockout match between Team A and Team B:
 
-## GitHub Pages deployment
+```text
+P(A wins) = 1/2 + (R_A - R_B) / [2(R_max - R_min)]
+P(B wins) = 1/2 + (R_B - R_A) / [2(R_max - R_min)]
+P(draw) = 0
+```
 
-1. Create a new GitHub repository.
-2. Upload the contents of this folder.
-3. In the repository, go to **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose the `main` branch and `/root` folder.
-6. Save. GitHub will generate the public site URL.
+For the current 32-team field:
 
-## Mathematical model
+```text
+R_max = 1907.40
+R_min = 1387.00
+R_max - R_min = 520.40
+2(R_max - R_min) = 1040.80
+```
 
-The site includes two models:
+Therefore:
 
-1. A three-outcome model for matches where draws are allowed.
-2. A complete-match model for knockout matches where a winner must be produced.
+```text
+P(A wins) = 1/2 + (R_A - R_B) / 1040.80
+```
 
-The model is deterministic and educational. It is not an official FIFA, betting, or professional forecasting model.
+## GitHub Pages upload
+
+1. Unzip this folder.
+2. Upload all files to a GitHub repository.
+3. In repository settings, enable GitHub Pages from the main branch.
+4. Open the deployed URL.
+
+## Editing matchups
+
+The default Round of 32 bracket lives in `script.js` inside the `roundOf32` array. Update the pairings there as the tournament progresses.
